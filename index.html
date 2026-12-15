@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ассоциация вдов и матерей погибших участников СВО. Поддержка, общение и взаимопомощь.">
+  <title>Ассоциация вдов и матерей погибших участников СВО</title>
+
+  <style>
+    :root {
+      --ink: #28342e;
+      --green: #496653;
+      --sage: #e8eee7;
+      --cream: #faf8f2;
+      --gold: #bd9560;
+      --muted: #68716a;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 7%;
+      background: rgba(250, 248, 242, .96);
+      border-bottom: 1px solid #e5e3dc;
+    }
+
+    .brand {
+      max-width: 430px;
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+      line-height: 1.25;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 44px;
+      padding: 76px 7%;
+      background: var(--sage);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin: 14px 0 20px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px #24352c24;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 20px;
+      border: 1px solid var(--green);
+      border-radius: 30px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .button:hover { background: #354c3c; }
+
+    .button-light {
+      background: transparent;
+      color: var(--green);
+    }
+
+    .button-light:hover {
+      background: var(--white);
+      color: var(--green);
+    }
+
+    section.content {
+      padding: 72px 7%;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 0 30px;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid #e8e5dc;
+      border-radius: 16px;
+      background: var(--white);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 19px;
+    }
+
+    .card p { margin: 0; color: var(--muted); }
+
+    .quote {
+      padding: 45px 7%;
+      background: var(--green);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .quote p {
+      max-width: 850px;
+      margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(23px, 3vw, 34px);
+      line-height: 1.4;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .gallery figure { margin: 0; }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 300px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #e8e5dc;
+    }
+
+    .gallery figcaption {
+      padding: 9px 2px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact {
+      background: var(--sage);
+    }
+
+    .contact-box {
+      max-width: 760px;
+      padding: 30px;
+      border-radius: 18px;
+      background: var(--white);
+    }
+
+    .contact-box p { margin: 8px 0; }
+
+    .contact-box a.phone {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 24px 7%;
+      color: #dfe7df;
+      background: #283a30;
+      font-size: 14px;
+    }
+
+    footer p { margin: 5px 0; }
+
+    @media (max-width: 800px) {
+      header { padding: 14px 5%; }
+      nav { gap: 12px; }
+      nav a { font-size: 13px; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 52px 5%;
+      }
+      .hero-photo { height: 300px; }
+      section.content { padding: 54px 5%; }
+      .cards, .gallery { grid-template-columns: 1fr; }
+      .gallery img { height: auto; max-height: 440px; }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      nav { flex-wrap: wrap; }
+      .contact-box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <a class="brand" href="#home">
+      Ассоциация вдов и матерей погибших участников СВО
+    </a>
+    <nav aria-label="Главная навигация">
+      <a href="#about">О нас</a>
+      <a href="#help">Наша поддержка</a>
+      <a href="#gallery">Фотографии</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <span class="eyebrow">Поддержка • память • единство</span>
+        <h1>Рядом, когда особенно важно быть вместе</h1>
+        <p>
+          Ассоциация объединяет вдов и матерей погибших участников СВО.
+          Мы стремимся создать пространство, где можно встретить понимание,
+          получить поддержку и не оставаться один на один со своей болью.
+        </p>
+        <div class="buttons">
+          <a class="button" href="#contacts">Связаться с ассоциацией</a>
+          <a class="button button-light" href="#about">Узнать больше</a>
+        </div>
+      </div>
+
+      <!-- Главная фотография — первая из присланных -->
+      <img class="hero-photo" src="photo-1.jpg"
+           alt="Участники памятной встречи на открытом воздухе">
+    </section>
+
+    <section class="content" id="about">
+      <span class="eyebrow">О нас</span>
+      <h2 class="section-title">Взаимопомощь и человеческое участие</h2>
+      <p class="intro">
+        Ассоциация помогает вдовам и матерям погибших участников СВО:
+        объединяет женщин, поддерживает общение и взаимопомощь, помогает
+        делиться опытом и находить нужную информацию. Здесь важны бережное
+        отношение, внимание к каждой истории и память о близких.
+      </p>
+      <p class="intro">
+        Председатель ассоциации — <strong>Осипова Татьяна Васильевна</strong>.
+      </p>
+    </section>
+
+    <section class="content" id="help">
+      <span class="eyebrow">Чем мы занимаемся</span>
+      <h2 class="section-title">Поддержка начинается с простого разговора</h2>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Быть рядом</h3>
+          <p>Создаём пространство общения, где можно быть услышанной и встретить людей с похожим опытом.</p>
+        </article>
+        <article class="card">
+          <h3>Объединять</h3>
+          <p>Помогаем участницам знакомиться, поддерживать друг друга и вместе участвовать в добрых делах.</p>
+        </article>
+        <article class="card">
+          <h3>Хранить память</h3>
+          <p>Участвуем в памятных и общественных встречах, сохраняя уважение к подвигу и истории близких.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="quote">
+      <p>«Память соединяет поколения, а искреннее участие помогает пройти трудный путь не в одиночку».</p>
+    </div>
+
+    <section class="content" id="gallery">
+      <span class="eyebrow">Наша жизнь</span>
+      <h2 class="section-title">Встречи и события</h2>
+      <p class="intro">Несколько моментов из жизни и деятельности ассоциации.</p>
+
+      <div class="gallery">
+        <figure>
+          <img src="photo-1.jpg" alt="Участники встречи на памятном мероприятии">
+          <figcaption>Встреча участников мероприятия</figcaption>
+        </figure>
+        <figure>
+          <img src="photo-2.jpg" alt="Вручение подарков и цветов">
+          <figcaption>Внимание и поддержка</figcaption>
+        </figure>
+        <figure>
+          <img src="photo-3.jpg" alt="Участницы мероприятия с наградами и дипломами">
+          <figcaption>Участие в общественных событиях</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="content contact" id="contacts">
+      <span class="eyebrow">Контакты</span>
+      <h2 class="section-title">Мы готовы выслушать</h2>
+      <div class="contact-box">
+        <p><strong>Председатель:</strong> Осипова Татьяна Васильевна</p>
+        <p><strong>Телефон:</strong></p>
+        <p><a class="phone" href="tel:+79144682783">+7 914 468-27-83</a></p>
+        <div class="buttons">
+          <a class="button" href="tel:+79144682783">Позвонить</a>
+
+          <!-- После получения ссылки MAX замените https://max.ru/ на ссылку профиля/приглашения -->
+          <a class="button button-light" href="https://max.ru/" target="_blank" rel="noopener">
+            Открыть MAX
+          </a>
+        </div>
+        <p style="margin-top: 18px; color: #68716a;">
+          Для связи в MAX найдите контакт по указанному номеру или используйте
+          персональную ссылку-приглашение ассоциации.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ассоциация вдов и матерей погибших участников СВО</p>
+    <p>Сайт создан для связи и информирования. Фотографии размещены с согласия участников.</p>
+  </footer>
+</body>
+</html>
+ttt
